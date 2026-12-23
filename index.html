@@ -1,0 +1,20 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Il Canto della Guardian Bell</title>
+<meta name="claude:search" content="Libro illustrato sfogliabile intitolato Il Canto della Guardian Bell. Si sfogliano le pagine con un clic o uno scorrimento.">
+<style>:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}html,body{height:100%}body{margin:0;background:#1e382a;color:#faf5e9;font:16px Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:hidden}
+#b{position:relative;width:min(98vw,207vh);aspect-ratio:3444/1575;perspective:2000px;cursor:pointer}
+.h{position:absolute;top:0;width:50%;height:100%;background-size:200% 100%;backface-visibility:hidden}
+.L{left:0;background-position:0 0}.R{left:50%;background-position:100% 0}
+#f{position:absolute;left:50%;top:0;width:50%;height:100%;transform-style:preserve-3d;transform-origin:left;z-index:2}#f .h{left:0;width:100%}#f .L{transform:rotateY(180deg)}
+button{font:inherit;padding:8px 18px;border:1px solid #d6ab46;border-radius:20px;background:none;color:inherit;cursor:pointer}button:disabled{opacity:.3}</style></head><body>
+<div id="b"><div class="h L" id="l"></div><div class="h R" id="r"></div></div>
+<script>const P=["pagina-01.jpg", "pagina-02.jpg", "pagina-03.jpg", "pagina-04.jpg", "pagina-05.jpg", "pagina-06.jpg", "pagina-07.jpg", "pagina-08.jpg", "pagina-09.jpg", "pagina-10.jpg", "pagina-11.jpg"],$=i=>document.getElementById(i);let i=0,busy=false;
+const bg=(e,k)=>{e.style.backgroundImage=(e.classList.contains('L')&&k==0)?'none':`url(${P[k]})`};
+function ui(){}
+function show(){bg($('l'),i);bg($('r'),i);ui()}
+function go(d){const j=i+d;if(busy||j<0||j>=P.length)return;busy=true;
+const lo=Math.min(i,j),hi=lo+1,f=document.createElement('div');f.id='f';f.innerHTML='<div class="h R"></div><div class="h L"></div>';bg(f.children[0],lo);bg(f.children[1],hi);
+bg($('l'),lo);bg($('r'),hi);$('b').append(f);
+const k=[{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}];
+f.animate(d>0?k:k.reverse(),{duration:800,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{i=j;show();f.remove();busy=false}}
+let x0=null,sw=false;$('b').onpointerdown=e=>{x0=e.clientX};$('b').onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0,r=$('b').getBoundingClientRect();go(Math.abs(dx)>40?(dx<0?1:-1):(e.clientX>r.left+r.width/2?1:-1));x0=null};
+$('b').style.touchAction='pan-y';onkeydown=e=>{if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)};show();</script></body></html>
